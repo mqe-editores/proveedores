@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MQE Proveedores — Directorio Metalmecánica</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f12;
+  --surface: #161820;
+  --card: #1d1f28;
+  --card2: #232635;
+  --border: #2a2d3e;
+  --border2: #363a52;
+  --blue: #3d7fff;
+  --blue2: #6fa0ff;
+  --blue-bg: rgba(61,127,255,0.09);
+  --blue-border: rgba(61,127,255,0.25);
+  --steel: #8892b0;
+  --light: #ccd6f6;
+  --white: #e8edf8;
+  --muted: #566280;
+  --dim: #363a52;
+  --green: #43c77a;
+  --amber: #f0a820;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* GRID BG */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(61,127,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61,127,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+body::after {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background: radial-gradient(ellipse at 15% 20%, rgba(61,127,255,0.07) 0%, transparent 50%),
+              radial-gradient(ellipse at 85% 80%, rgba(61,127,255,0.05) 0%, transparent 40%);
+}
+
+/* HEADER */
+header {
+  position:relative; z-index:100;
+  background:rgba(14,15,18,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  position:sticky; top:0;
+}
+.header-inner {
+  max-width:1280px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 0;
+}
+.logo-group { display:flex; align-items:center; gap:1rem; }
+.logo-badge {
+  width:40px; height:40px; border-radius:9px;
+  background:linear-gradient(135deg,#3d7fff,#1a4bcc);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+  box-shadow:0 0 20px rgba(61,127,255,0.35);
+}
+.logo-title { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.08em; color:var(--white); }
+.logo-sub { font-size:0.62rem; font-weight:600; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase; margin-top:1px; }
+.header-stats { display:flex; gap:1.5rem; align-items:center; }
+.hstat { text-align:right; }
+.hstat-num { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.05em; color:var(--blue2); }
+.hstat-lbl { font-size:0.62rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+.hstat-divider { width:1px; height:32px; background:var(--border); }
+
+/* HERO */
+.hero {
+  position:relative; z-index:1;
+  max-width:1280px; margin:0 auto;
+  padding:3rem 2rem 2rem;
+  animation:fadeDown 0.6s ease both;
+}
+@keyframes fadeDown { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+.hero h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,5vw,4rem); letter-spacing:0.04em; line-height:1; color:var(--white); }
+.hero h1 em { font-style:normal; color:var(--blue2); }
+.hero p { color:var(--steel); font-size:1rem; font-weight:400; margin-top:0.6rem; max-width:560px; }
+
+/* MAIN LAYOUT */
+.app-layout {
+  position:relative; z-index:1;
+  max-width:1280px; margin:0 auto;
+  padding:0 2rem 4rem;
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:1.5rem;
+  align-items:start;
+}
+@media(max-width:900px){
+  .app-layout { grid-template-columns:1fr; }
+}
+
+/* SIDEBAR */
+.sidebar {
+  position:sticky; top:74px;
+  display:flex; flex-direction:column; gap:1rem;
+}
+
+.panel {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.panel-header {
+  padding:0.85rem 1.1rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(0,0,0,0.2);
+  display:flex; align-items:center; gap:0.55rem;
+}
+.panel-icon { font-size:0.85rem; }
+.panel-title { font-family:'Bebas Neue',sans-serif; font-size:0.9rem; letter-spacing:0.12em; color:var(--light); }
+
+/* SEARCH */
+.search-wrap {
+  padding:0.9rem;
+  position:relative;
+}
+.search-wrap input {
+  width:100%; background:rgba(0,0,0,0.35);
+  border:1px solid var(--border); border-radius:9px;
+  color:var(--white); font-family:'DM Sans',sans-serif;
+  font-size:0.875rem; font-weight:500;
+  padding:0.65rem 1rem 0.65rem 2.4rem;
+  outline:none; transition:all 0.2s;
+}
+.search-wrap input::placeholder { color:var(--muted); }
+.search-wrap input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(61,127,255,0.12); }
+.search-icon { position:absolute; left:1.55rem; top:50%; transform:translateY(-50%); color:var(--muted); font-size:0.9rem; pointer-events:none; }
+
+/* CONTINENT TABS */
+.continent-tabs {
+  display:flex; flex-direction:column; gap:0.3rem;
+  padding:0.7rem;
+}
+.ctab {
+  display:flex; align-items:center; gap:0.6rem;
+  padding:0.6rem 0.8rem; border-radius:8px;
+  border:1px solid transparent; background:transparent;
+  color:var(--steel); font-family:'DM Sans',sans-serif;
+  font-size:0.85rem; font-weight:500; cursor:pointer;
+  transition:all 0.18s; text-align:left; width:100%;
+}
+.ctab:hover { background:rgba(61,127,255,0.06); color:var(--light); }
+.ctab.active { background:rgba(61,127,255,0.12); border-color:var(--blue-border); color:var(--blue2); }
+.ctab-icon { font-size:1rem; flex-shrink:0; }
+.ctab-count {
+  margin-left:auto; font-size:0.7rem; font-weight:700;
+  background:rgba(61,127,255,0.15); color:var(--blue2);
+  padding:0.15rem 0.5rem; border-radius:10px;
+}
+.ctab.active .ctab-count { background:rgba(61,127,255,0.25); }
+
+/* COUNTRY LIST */
+.country-list {
+  max-height:340px; overflow-y:auto;
+  padding:0.5rem;
+  scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+}
+.country-list::-webkit-scrollbar { width:4px; }
+.country-list::-webkit-scrollbar-track { background:transparent; }
+.country-list::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+.country-btn {
+  display:flex; align-items:center; gap:0.55rem;
+  width:100%; padding:0.5rem 0.7rem; border-radius:7px;
+  border:none; background:transparent;
+  color:var(--steel); font-family:'DM Sans',sans-serif;
+  font-size:0.83rem; font-weight:500; cursor:pointer;
+  transition:all 0.15s; text-align:left;
+}
+.country-btn:hover { background:rgba(255,255,255,0.04); color:var(--light); }
+.country-btn.active { background:rgba(61,127,255,0.1); color:var(--blue2); font-weight:700; }
+.country-flag { font-size:1.1rem; flex-shrink:0; }
+.country-count { margin-left:auto; font-size:0.7rem; color:var(--muted); }
+.country-btn.active .country-count { color:var(--blue2); }
+
+/* CATEGORY FILTER */
+.cat-pills { display:flex; flex-wrap:wrap; gap:0.4rem; padding:0.8rem; }
+.cat-pill {
+  padding:0.3rem 0.7rem; border-radius:20px;
+  border:1px solid var(--border); background:transparent;
+  color:var(--muted); font-family:'DM Sans',sans-serif;
+  font-size:0.73rem; font-weight:600; cursor:pointer;
+  transition:all 0.15s; letter-spacing:0.02em;
+}
+.cat-pill:hover { border-color:var(--border2); color:var(--light); }
+.cat-pill.active { background:rgba(61,127,255,0.12); border-color:var(--blue-border); color:var(--blue2); }
+
+/* MAIN CONTENT */
+.content { min-height:60vh; }
+
+/* RESULTS BAR */
+.results-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:1.2rem; flex-wrap:wrap; gap:0.5rem;
+}
+.results-info { font-size:0.82rem; color:var(--muted); }
+.results-info b { color:var(--blue2); font-weight:700; }
+.country-header {
+  display:flex; align-items:center; gap:0.8rem;
+  margin-bottom:1.5rem; padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.country-flag-big { font-size:2.2rem; }
+.country-name { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.06em; color:var(--white); }
+.country-region { font-size:0.75rem; font-weight:600; letter-spacing:0.15em; color:var(--muted); text-transform:uppercase; margin-top:2px; }
+
+/* SUPPLIER GRID */
+.suppliers-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+  gap:1rem;
+}
+
+/* SUPPLIER CARD */
+.supplier-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px; overflow:hidden;
+  transition:all 0.25s;
+  animation:fadeUp 0.4s ease both;
+  display:flex; flex-direction:column;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.supplier-card:hover {
+  border-color:rgba(61,127,255,0.35);
+  transform:translateY(-3px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(61,127,255,0.1);
+}
+
+.card-top {
+  padding:1.1rem 1.2rem 0.8rem;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(61,127,255,0.04),transparent);
+}
+.card-name { font-weight:700; font-size:0.95rem; color:var(--white); line-height:1.3; margin-bottom:0.35rem; }
+.card-badges { display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:0.5rem; }
+.badge {
+  font-size:0.65rem; font-weight:700; letter-spacing:0.06em;
+  padding:0.2rem 0.55rem; border-radius:10px; text-transform:uppercase;
+}
+.badge-cat { background:rgba(61,127,255,0.12); color:var(--blue2); border:1px solid rgba(61,127,255,0.2); }
+.badge-intl { background:rgba(67,199,122,0.1); color:var(--green); border:1px solid rgba(67,199,122,0.2); }
+.badge-local { background:rgba(240,168,32,0.1); color:var(--amber); border:1px solid rgba(240,168,32,0.2); }
+
+.card-body { padding:0.8rem 1.2rem; flex:1; }
+.card-desc { font-size:0.8rem; color:var(--steel); line-height:1.6; }
+
+.card-footer {
+  padding:0.8rem 1.2rem;
+  border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; gap:0.5rem;
+}
+.card-web {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  font-size:0.76rem; font-weight:600; color:var(--blue2);
+  text-decoration:none; transition:color 0.15s;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:180px;
+}
+.card-web:hover { color:#fff; }
+.card-web-icon { font-size:0.7rem; flex-shrink:0; }
+.no-web { font-size:0.76rem; color:var(--muted); }
+.card-tag { font-size:0.68rem; font-weight:600; color:var(--muted); padding:0.2rem 0.5rem; border-radius:6px; background:rgba(255,255,255,0.04); }
+
+/* EMPTY STATE */
+.empty-state {
+  text-align:center; padding:5rem 2rem; color:var(--muted);
+  display:none;
+}
+.empty-state.visible { display:block; }
+.empty-icon { font-size:3.5rem; margin-bottom:1rem; opacity:0.4; }
+.empty-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.08em; color:var(--steel); margin-bottom:0.5rem; }
+.empty-text { font-size:0.875rem; }
+
+/* WELCOME STATE */
+.welcome-state { padding:3rem 0; text-align:center; }
+.welcome-icon { font-size:4rem; margin-bottom:1.2rem; }
+.welcome-title { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.06em; color:var(--light); margin-bottom:0.5rem; }
+.welcome-text { font-size:0.9rem; color:var(--muted); max-width:400px; margin:0 auto; }
+.world-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:0.7rem; margin-top:2rem; max-width:800px; margin-left:auto; margin-right:auto; }
+.world-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:0.8rem; text-align:center; cursor:pointer; transition:all 0.2s; }
+.world-item:hover { border-color:var(--blue-border); background:rgba(61,127,255,0.06); transform:translateY(-2px); }
+.world-item-flag { font-size:1.8rem; margin-bottom:0.3rem; }
+.world-item-name { font-size:0.72rem; font-weight:600; color:var(--steel); }
+
+/* SORT BAR */
+.sort-wrap { display:flex; align-items:center; gap:0.5rem; }
+.sort-label { font-size:0.75rem; color:var(--muted); white-space:nowrap; }
+.sort-select {
+  background:var(--card); border:1px solid var(--border); border-radius:7px;
+  color:var(--light); font-family:'DM Sans',sans-serif; font-size:0.78rem;
+  padding:0.35rem 0.7rem; outline:none; cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .header-stats { display:none; }
+  .app-layout { padding:0 1rem 3rem; }
+  .hero { padding:2rem 1rem 1.5rem; }
+  header { padding:0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-group">
+      <div class="logo-badge">⚙️</div>
+      <div>
+        <div class="logo-title">MQE Proveedores</div>
+        <div class="logo-sub">Directorio Metalmecánica Global</div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <div class="hstat-num" id="totalProveedores">0</div>
+        <div class="hstat-lbl">Proveedores</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-num" id="totalPaises">0</div>
+        <div class="hstat-lbl">Países</div>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <div class="hstat-num">2</div>
+        <div class="hstat-lbl">Continentes</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Directorio de <em>Proveedores</em><br>Metalmecánica</h1>
+  <p>Encuentra los principales distribuidores de insumos para la industria metalmecánica en América y Europa.</p>
+</div>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Search -->
+    <div class="panel">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar proveedor o país..." oninput="applyFilters()">
+      </div>
+    </div>
+
+    <!-- Continents -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-icon">🌎</span><span class="panel-title">Continente</span></div>
+      <div class="continent-tabs" id="continentTabs">
+        <button class="ctab active" data-continent="all" onclick="selectContinent('all',this)">
+          <span class="ctab-icon">🌐</span> Todos
+          <span class="ctab-count" id="cnt-all">0</span>
+        </button>
+        <button class="ctab" data-continent="america" onclick="selectContinent('america',this)">
+          <span class="ctab-icon">🌎</span> América
+          <span class="ctab-count" id="cnt-america">0</span>
+        </button>
+        <button class="ctab" data-continent="europa" onclick="selectContinent('europa',this)">
+          <span class="ctab-icon">🌍</span> Europa
+          <span class="ctab-count" id="cnt-europa">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Countries -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-icon">🗺️</span><span class="panel-title">País</span></div>
+      <div class="country-list" id="countryList"></div>
+    </div>
+
+    <!-- Categories -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-icon">🏭</span><span class="panel-title">Categoría</span></div>
+      <div class="cat-pills" id="catPills"></div>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" id="mainContent">
+    <div class="welcome-state" id="welcomeState">
+      <div class="welcome-icon">🏭</div>
+      <div class="welcome-title">Selecciona un país para comenzar</div>
+      <div class="welcome-text">Elige un país del panel izquierdo o explora el mapa de países disponibles.</div>
+      <div class="world-grid" id="worldGrid"></div>
+    </div>
+    <div id="resultsSection" style="display:none;">
+      <div class="country-header">
+        <div class="country-flag-big" id="dispFlag"></div>
+        <div>
+          <div class="country-name" id="dispName"></div>
+          <div class="country-region" id="dispRegion"></div>
+        </div>
+      </div>
+      <div class="results-bar">
+        <div class="results-info">Mostrando <b id="dispCount">0</b> proveedores</div>
+        <div class="sort-wrap">
+          <span class="sort-label">Ordenar:</span>
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+            <option value="name">A–Z</option>
+            <option value="cat">Categoría</option>
+          </select>
+        </div>
+      </div>
+      <div class="suppliers-grid" id="suppliersGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔎</div>
+        <div class="empty-title">Sin resultados</div>
+        <div class="empty-text">Prueba con otros filtros o categorías.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATABASE
+// ═══════════════════════════════════════════════════════════════
+const DB = {
+  // ── AMÉRICA ──
+  "Colombia": {
+    flag:"🇨🇴", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Aceros Codiacero", cat:"Acero y Metales", scope:"local", web:"www.codiacero.com", desc:"Distribuidor de aceros planos y largos, tubería estructural y láminas para la industria nacional." },
+      { name:"Acerias Paz del Río (Votorantim)", cat:"Acero y Metales", scope:"intl", web:"www.pazdelrio.com.co", desc:"Producción de aceros largos, barras y perfiles estructurales. Una de las siderúrgicas más grandes de Colombia." },
+      { name:"Ferretería Industrial Hierros HB", cat:"Acero y Metales", scope:"local", web:"www.hierroshb.com", desc:"Distribución de hierros, perfiles metálicos, tubería y accesorios para construcción e industria." },
+      { name:"Induma (Industria de Metales)", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.indumasl.com", desc:"Fabricación y distribución de perfiles de aluminio, láminas y materiales no ferrosos." },
+      { name:"Alinco Colombia", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.alincosa.com", desc:"Distribuidor autorizado de aluminio en barras, tubos, perfiles y placas." },
+      { name:"Lincoln Electric Colombia", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com", desc:"Equipos y consumibles de soldadura para procesos MIG, TIG, SMAW y automatización." },
+      { name:"ESAB Colombia", cat:"Soldadura", scope:"intl", web:"www.esab.com.co", desc:"Electrodos, alambres y gases para soldadura industrial. Referente global presente en Colombia." },
+      { name:"Abrasivos Nacionales (ABRANA)", cat:"Abrasivos", scope:"local", web:"www.abrana.com.co", desc:"Fabricante colombiano de discos abrasivos, lijas y herramientas de corte y desbaste." },
+      { name:"Norton Abrasivos (Saint-Gobain)", cat:"Abrasivos", scope:"intl", web:"www.nortonabrasives.com", desc:"Discos de corte, desbaste, muelas y lijas industriales de clase mundial." },
+      { name:"Fluidtec Colombia", cat:"Fluidos y Lubricantes", scope:"local", web:"www.fluidtec.com.co", desc:"Lubricantes de corte, refrigerantes, aceites industriales y fluidos de proceso metalmecánico." },
+      { name:"SKF Colombia", cat:"Rodamientos", scope:"intl", web:"www.skf.com/co", desc:"Rodamientos, sellos y sistemas de lubricación para maquinaria industrial." },
+      { name:"Sandvik Colombia", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com", desc:"Insertos, portaherramientas y herramientas de corte de alta precisión para mecanizado." },
+      { name:"Kennametal Colombia", cat:"Herramientas de Corte", scope:"intl", web:"www.kennametal.com", desc:"Herramientas de carburo para torneado, fresado y taladrado en producción industrial." },
+    ]
+  },
+  "México": {
+    flag:"🇲🇽", continent:"america", region:"América del Norte",
+    suppliers:[
+      { name:"Ternium México", cat:"Acero y Metales", scope:"intl", web:"www.ternium.com/mx", desc:"Productor líder de aceros planos y largos. Abastece a la industria automotriz, construcción y manufactura." },
+      { name:"Altos Hornos de México (AHMSA)", cat:"Acero y Metales", scope:"local", web:"www.ahmsa.com", desc:"Siderúrgica integrada más grande de México. Produce acero plano, láminas y bobinas." },
+      { name:"Deacero", cat:"Acero y Metales", scope:"local", web:"www.deacero.com", desc:"Fabricante de alambrón, barras y malla electrosoldada. Referente en aceros largos de México." },
+      { name:"IIDEX (Importadora Industrial)", cat:"Acero y Metales", scope:"local", web:"www.iidex.com.mx", desc:"Distribución de aceros especiales, inoxidables y herramientas metálicas industriales." },
+      { name:"Almexa Aluminio", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.almexa.com.mx", desc:"Fabricante mexicano de láminas, bobinas y perfiles de aluminio para la industria." },
+      { name:"Lincoln Electric México", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com.mx", desc:"Equipos de soldadura, consumibles y automatización para procesos industriales." },
+      { name:"PRAXAIR México", cat:"Soldadura", scope:"intl", web:"www.praxair.com.mx", desc:"Gases industriales: argón, CO2, oxígeno y nitrógeno para procesos de soldadura y corte." },
+      { name:"3M México – Abrasivos", cat:"Abrasivos", scope:"intl", web:"www.3m.com.mx", desc:"Discos, cintas y sistemas abrasivos 3M Cubitron para desbaste y acabado metálico." },
+      { name:"Seco Tools México", cat:"Herramientas de Corte", scope:"intl", web:"www.secotools.com", desc:"Herramientas de torneado, fresado y taladrado de alto rendimiento." },
+      { name:"Iscar México", cat:"Herramientas de Corte", scope:"intl", web:"www.iscar.com", desc:"Insertos de carburo y portaherramientas para mecanizado de precisión." },
+      { name:"SKF México", cat:"Rodamientos", scope:"intl", web:"www.skf.com/mx", desc:"Rodamientos, unidades de cojinete y sistemas de mantenimiento industrial." },
+      { name:"Castrol Industrial México", cat:"Fluidos y Lubricantes", scope:"intl", web:"www.castrol.com/mx", desc:"Lubricantes metalmecánicos, fluidos de corte y aceites hidráulicos para manufactura." },
+    ]
+  },
+  "Brasil": {
+    flag:"🇧🇷", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Gerdau", cat:"Acero y Metales", scope:"intl", web:"www.gerdau.com", desc:"Uno de los mayores productores de acero del mundo. Barras, perfiles, alambrón y aceros especiales." },
+      { name:"Usiminas", cat:"Acero y Metales", scope:"local", web:"www.usiminas.com", desc:"Productor de acero plano; láminas galvanizadas, bobinas y chapas para la industria." },
+      { name:"ArcelorMittal Brasil", cat:"Acero y Metales", scope:"intl", web:"www.arcelormittal.com.br", desc:"Aceros planos y largos para la industria automotriz, naval y de construcción." },
+      { name:"Novelis Brasil", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.novelis.com", desc:"Laminados de aluminio de alta calidad para empaques, automoción e industria." },
+      { name:"Alubar", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.alubar.net.br", desc:"Fabricante de conductores de aluminio, barras y productos para transmisión de energía." },
+      { name:"ESAB Brasil", cat:"Soldadura", scope:"intl", web:"www.esab.com.br", desc:"Electrodos, alambres de soldadura y equipos para todos los procesos industriales." },
+      { name:"Norton Saint-Gobain Brasil", cat:"Abrasivos", scope:"intl", web:"www.nortonabrasives.com/pt-br", desc:"Abrasivos industriales: muelas, discos y lijas para mecanizado y acabado." },
+      { name:"Sandvik Brasil", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/br", desc:"Herramientas de corte, sistemas CAM y soluciones de mecanizado de alta productividad." },
+      { name:"Dormer Pramet Brasil", cat:"Herramientas de Corte", scope:"intl", web:"www.dormerpramet.com", desc:"Brocas, machos, fresas y herramientas HSS y de carburo para producción." },
+      { name:"SKF Brasil", cat:"Rodamientos", scope:"intl", web:"www.skf.com/br", desc:"Rodamientos de precisión, sellos y sistemas de lubricación." },
+      { name:"Quaker Houghton Brasil", cat:"Fluidos y Lubricantes", scope:"intl", web:"www.quakerhoughton.com", desc:"Fluidos de corte, lubricantes de proceso y soluciones de gestión de fluidos industriales." },
+    ]
+  },
+  "Argentina": {
+    flag:"🇦🇷", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Siderar (Ternium Argentina)", cat:"Acero y Metales", scope:"intl", web:"www.ternium.com/ar", desc:"Productor de acero plano: chapas galvanizadas, laminadas en frío y en caliente." },
+      { name:"Acindar (ArcelorMittal)", cat:"Acero y Metales", scope:"intl", web:"www.acindar.com.ar", desc:"Aceros largos: barras, alambres, perfiles y malla de acero para construcción e industria." },
+      { name:"Aceros Böhler Argentina", cat:"Acero y Metales", scope:"intl", web:"www.bohler.com.ar", desc:"Aceros especiales para herramientas, aceros inoxidables y materiales de alta resistencia." },
+      { name:"Aluar Aluminio Argentino", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.aluar.com.ar", desc:"Único productor primario de aluminio de Argentina. Lingotes, placas, barras y perfiles." },
+      { name:"Lincoln Electric Argentina", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com.ar", desc:"Consumibles de soldadura y equipos para procesos MIG/MAG, TIG y electrodo revestido." },
+      { name:"Air Liquide Argentina", cat:"Soldadura", scope:"intl", web:"www.airliquide.com.ar", desc:"Gases industriales y mezclas para soldadura y corte: argón, CO2, oxígeno y más." },
+      { name:"3M Argentina – Abrasivos", cat:"Abrasivos", scope:"intl", web:"www.3m.com.ar", desc:"Discos abrasivos y sistemas de acabado superficial Cubitron II." },
+      { name:"Iscar Argentina", cat:"Herramientas de Corte", scope:"intl", web:"www.iscar.com.ar", desc:"Herramientas de corte de carburo: insertos, fresas y portaherramientas." },
+      { name:"SKF Argentina", cat:"Rodamientos", scope:"intl", web:"www.skf.com/ar", desc:"Rodamientos industriales, sellos mecánicos y lubricación." },
+      { name:"Busch Argentina", cat:"Fluidos y Lubricantes", scope:"intl", web:"www.buschvacuum.com/ar", desc:"Lubricantes y fluidos especiales para procesos de manufactura metalmecánica." },
+    ]
+  },
+  "Chile": {
+    flag:"🇨🇱", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Gerdau Aza Chile", cat:"Acero y Metales", scope:"intl", web:"www.aza.cl", desc:"Distribución de aceros largos: barras, perfiles y alambrón para construcción e industria." },
+      { name:"Acerinox Chile", cat:"Acero y Metales", scope:"intl", web:"www.acerinox.com", desc:"Distribuidor de aceros inoxidables en láminas, bobinas y tubería." },
+      { name:"Peri Acero", cat:"Acero y Metales", scope:"local", web:"www.periacero.cl", desc:"Distribución de acero estructural, tubería y perfiles para proyectos industriales en Chile." },
+      { name:"Alusa (Novelis)", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.alusa.cl", desc:"Fabricante de láminas y bobinas de aluminio para la industria y packaging." },
+      { name:"Air Products Chile", cat:"Soldadura", scope:"intl", web:"www.airproducts.cl", desc:"Gases industriales para soldadura: argón, mezclas y oxígeno industrial." },
+      { name:"ESAB Chile", cat:"Soldadura", scope:"intl", web:"www.esab.cl", desc:"Equipos y consumibles de soldadura para la minería, construcción y manufactura chilena." },
+      { name:"Sandvik Chile", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/cl", desc:"Herramientas de corte para mecanizado, especialmente para la industria minera y manufactura." },
+      { name:"SKF Chile", cat:"Rodamientos", scope:"intl", web:"www.skf.com/cl", desc:"Rodamientos y soluciones de mantenimiento para la industria y minería chilena." },
+      { name:"Shell Lubricantes Chile", cat:"Fluidos y Lubricantes", scope:"intl", web:"www.shell.cl", desc:"Aceites de corte, fluidos hidráulicos y lubricantes industriales Shell Tellus y Cassida." },
+    ]
+  },
+  "Perú": {
+    flag:"🇵🇪", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Aceros Arequipa", cat:"Acero y Metales", scope:"local", web:"www.acerosarequipa.com", desc:"Productor peruano de barras de acero corrugado, alambrón y perfiles estructurales." },
+      { name:"Sider Perú (Gerdau)", cat:"Acero y Metales", scope:"intl", web:"www.siderperu.com.pe", desc:"Producción de barras, perfiles y aceros largos para construcción e industria." },
+      { name:"Indeco (Nexans)", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.indeco.com.pe", desc:"Conductores de aluminio y cobre para sistemas eléctricos industriales." },
+      { name:"Lincoln Electric Perú", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com", desc:"Consumibles y equipos de soldadura para la minería y manufactura peruana." },
+      { name:"Air Products Perú", cat:"Soldadura", scope:"intl", web:"www.airproducts.com", desc:"Gases industriales para soldadura, corte y procesos térmicos." },
+      { name:"SKF Perú", cat:"Rodamientos", scope:"intl", web:"www.skf.com/pe", desc:"Rodamientos y soluciones de mantenimiento predictivo para industria y minería." },
+      { name:"Sandvik Perú", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/pe", desc:"Herramientas de corte y equipos de perforación para la industria peruana." },
+    ]
+  },
+  "Venezuela": {
+    flag:"🇻🇪", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"SIDOR (Siderúrgica del Orinoco)", cat:"Acero y Metales", scope:"local", web:"www.sidor.com", desc:"Siderúrgica estatal venezolana. Produce acero plano, barras y productos semielaborados." },
+      { name:"Tenaris Tavsa", cat:"Acero y Metales", scope:"intl", web:"www.tenaris.com", desc:"Tuberías de acero sin costura para petróleo, gas e industria." },
+      { name:"Venalum", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.venalum.com.ve", desc:"Productora venezolana de aluminio primario. Suministra lingotes y pailas." },
+      { name:"Sural (Sudamericana de Aleaciones)", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.sural.com", desc:"Fabricante de láminas, perfiles y extruidos de aluminio en Venezuela." },
+      { name:"Air Products Venezuela", cat:"Soldadura", scope:"intl", web:"www.airproducts.com", desc:"Gases industriales para procesos de soldadura y corte térmico." },
+    ]
+  },
+  "Ecuador": {
+    flag:"🇪🇨", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Adelca", cat:"Acero y Metales", scope:"local", web:"www.adelca.com", desc:"Fabricante ecuatoriano de barras, perfiles y alambrón de acero para la construcción." },
+      { name:"Novacero", cat:"Acero y Metales", scope:"local", web:"www.novacero.com", desc:"Producción de aceros largos y distribución de perfiles, tubería y láminas." },
+      { name:"Andec (Corporación Aceros del Ecuador)", cat:"Acero y Metales", scope:"local", web:"www.andec.ec", desc:"Barras corrugadas, perfiles estructurales y alambrón para la industria ecuatoriana." },
+      { name:"ESAB Ecuador", cat:"Soldadura", scope:"intl", web:"www.esab.com", desc:"Equipos y consumibles de soldadura para la industria local." },
+      { name:"SKF Ecuador", cat:"Rodamientos", scope:"intl", web:"www.skf.com", desc:"Rodamientos y mantenimiento industrial." },
+    ]
+  },
+  "Bolivia": {
+    flag:"🇧🇴", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Ferrosider Bolivia", cat:"Acero y Metales", scope:"local", web:"—", desc:"Distribución de aceros, barras y perfiles importados para la industria y construcción boliviana." },
+      { name:"Tubacero Bolivia", cat:"Acero y Metales", scope:"local", web:"—", desc:"Distribución de tubería de acero, estructural y para fluidos industriales." },
+      { name:"Lincoln Electric (distribuidor)", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com", desc:"Electrodos y equipos de soldadura a través de distribuidores autorizados en Bolivia." },
+      { name:"SKF Bolivia", cat:"Rodamientos", scope:"intl", web:"www.skf.com", desc:"Rodamientos industriales a través de distribuidores locales." },
+    ]
+  },
+  "Paraguay": {
+    flag:"🇵🇾", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"Aceros del Paraguay (ACEPAR)", cat:"Acero y Metales", scope:"local", web:"www.acepar.com.py", desc:"Siderúrgica paraguaya integrada. Produce barras, perfiles y palanquilla." },
+      { name:"Ferretería Coomecipar", cat:"Acero y Metales", scope:"local", web:"—", desc:"Distribuidor de perfiles metálicos, láminas y accesorios para la industria." },
+      { name:"ESAB Paraguay", cat:"Soldadura", scope:"intl", web:"www.esab.com", desc:"Consumibles y equipos de soldadura en el mercado paraguayo." },
+    ]
+  },
+  "Uruguay": {
+    flag:"🇺🇾", continent:"america", region:"América del Sur",
+    suppliers:[
+      { name:"ANCAP (Metalúrgica)", cat:"Acero y Metales", scope:"local", web:"www.ancap.com.uy", desc:"División metalmecánica del ente estatal uruguayo." },
+      { name:"Ferrum S.A.", cat:"Acero y Metales", scope:"local", web:"www.ferrum.com.uy", desc:"Distribución de perfiles de acero, láminas y tubería para construcción e industria." },
+      { name:"Air Liquide Uruguay", cat:"Soldadura", scope:"intl", web:"www.airliquide.com.uy", desc:"Gases industriales y consumibles para soldadura y corte en Uruguay." },
+      { name:"Lincoln Electric Uruguay", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com", desc:"Equipos y consumibles de soldadura para la industria uruguaya." },
+    ]
+  },
+  "Estados Unidos": {
+    flag:"🇺🇸", continent:"america", region:"América del Norte",
+    suppliers:[
+      { name:"Nucor Corporation", cat:"Acero y Metales", scope:"local", web:"www.nucor.com", desc:"Mayor productor de acero en EE.UU. Barras, bobinas, vigas, perfiles y placas de acero." },
+      { name:"Steel Technologies (METALS USA)", cat:"Acero y Metales", scope:"local", web:"www.steeltechnologies.com", desc:"Centro de servicio de acero: corte, doblez y distribución de láminas, bobinas y barras." },
+      { name:"Service Center Metals", cat:"Acero y Metales", scope:"local", web:"www.servicecentermetals.com", desc:"Distribuidor de aceros especiales, inoxidables y aleaciones para manufactura." },
+      { name:"Aleris / Novelis", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.novelis.com", desc:"Laminados de aluminio de alta calidad. Referente mundial en aluminio para industria." },
+      { name:"Lincoln Electric", cat:"Soldadura", scope:"local", web:"www.lincolnelectric.com", desc:"Fabricante líder mundial de equipos y consumibles de soldadura. Sede en Cleveland, Ohio." },
+      { name:"Illinois Tool Works (ITW Welding)", cat:"Soldadura", scope:"local", web:"www.itwwelding.com", desc:"Miller Electric, Hobart Brothers y otros marcas líderes en soldadura industrial." },
+      { name:"Norton Saint-Gobain", cat:"Abrasivos", scope:"intl", web:"www.nortonabrasives.com", desc:"Fabricante global de abrasivos. Discos, muelas y soluciones de acabado superficial." },
+      { name:"3M Abrasives", cat:"Abrasivos", scope:"local", web:"www.3m.com", desc:"Cubitron II y línea completa de abrasivos industriales para mecanizado y acabado." },
+      { name:"Kennametal", cat:"Herramientas de Corte", scope:"local", web:"www.kennametal.com", desc:"Herramientas de carburo, insertos y soluciones de mecanizado de clase mundial." },
+      { name:"Sandvik Coromant USA", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.coromant.com", desc:"Herramientas de corte, sistemas de portaherramientas y optimización de mecanizado." },
+      { name:"Iscar USA", cat:"Herramientas de Corte", scope:"intl", web:"www.iscar.com", desc:"Insertos y herramientas de corte de alto rendimiento para torneado y fresado." },
+      { name:"SKF USA", cat:"Rodamientos", scope:"intl", web:"www.skf.com/us", desc:"Rodamientos, sellos y sistemas de lubricación para industria y manufactura." },
+      { name:"Timken Company", cat:"Rodamientos", scope:"local", web:"www.timken.com", desc:"Fabricante americano de rodamientos, aceros de especialidad y componentes industriales." },
+      { name:"Quaker Houghton", cat:"Fluidos y Lubricantes", scope:"intl", web:"www.quakerhoughton.com", desc:"Fluidos de corte, lubricantes para conformado y soluciones de proceso metalmecánico." },
+      { name:"Praxair / Linde", cat:"Soldadura", scope:"intl", web:"www.lindeus.com", desc:"Gases industriales: argón, helio, CO2 y mezclas especiales para soldadura y corte." },
+    ]
+  },
+  "Canadá": {
+    flag:"🇨🇦", continent:"america", region:"América del Norte",
+    suppliers:[
+      { name:"Russel Metals", cat:"Acero y Metales", scope:"local", web:"www.russelmetals.com", desc:"Distribuidor líder de acero en Canadá. Centros de servicio en todo el país." },
+      { name:"Samuel Son & Co.", cat:"Acero y Metales", scope:"local", web:"www.samuel.com", desc:"Distribución y transformación de metales: acero, aluminio e inoxidable." },
+      { name:"Stelco", cat:"Acero y Metales", scope:"local", web:"www.stelco.com", desc:"Producción canadiense de acero plano: láminas laminadas en caliente y frío." },
+      { name:"Lincoln Electric Canadá", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com/ca", desc:"Equipos y consumibles de soldadura para la industria canadiense." },
+      { name:"Air Liquide Canadá", cat:"Soldadura", scope:"intl", web:"www.airliquide.ca", desc:"Gases industriales para soldadura, corte y procesos metalúrgicos." },
+      { name:"Sandvik Canadá", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/ca", desc:"Herramientas de corte y soluciones de mecanizado para manufactura y minería." },
+      { name:"SKF Canadá", cat:"Rodamientos", scope:"intl", web:"www.skf.com/ca", desc:"Rodamientos y soluciones de mantenimiento industrial." },
+    ]
+  },
+  "Guatemala": {
+    flag:"🇬🇹", continent:"america", region:"América Central",
+    suppliers:[
+      { name:"Aceros de Guatemala (ACEGUA)", cat:"Acero y Metales", scope:"local", web:"www.acegua.com", desc:"Productor y distribuidor de aceros largos, barras y perfiles para la industria centroamericana." },
+      { name:"Grupo IMSA Guatemala", cat:"Acero y Metales", scope:"intl", web:"—", desc:"Distribución de láminas y materiales metálicos para construcción e industria." },
+      { name:"Lincoln Electric Guatemala", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.com", desc:"Equipos y consumibles de soldadura en el mercado centroamericano." },
+    ]
+  },
+  "Costa Rica": {
+    flag:"🇨🇷", continent:"america", region:"América Central",
+    suppliers:[
+      { name:"Fertica / LAMINCO", cat:"Acero y Metales", scope:"local", web:"—", desc:"Distribución de perfiles metálicos, láminas y accesorios para la industria costarricense." },
+      { name:"Materiales ACERO S.A.", cat:"Acero y Metales", scope:"local", web:"—", desc:"Venta de hierro, acero estructural, tubería y materiales para talleres metalmecánicos." },
+      { name:"ESAB Costa Rica", cat:"Soldadura", scope:"intl", web:"www.esab.com", desc:"Electrodos y equipos de soldadura para la industria manufacturera y metalmecánica." },
+      { name:"SKF Costa Rica", cat:"Rodamientos", scope:"intl", web:"www.skf.com", desc:"Rodamientos industriales a través de distribuidores locales autorizados." },
+    ]
+  },
+  "Cuba": {
+    flag:"🇨🇺", continent:"america", region:"América Central",
+    suppliers:[
+      { name:"ACINOX (Aceros Inoxidables)", cat:"Acero y Metales", scope:"local", web:"—", desc:"Empresa estatal cubana productora de aceros inoxidables y productos metálicos." },
+      { name:"SIME (Sidero Mecánica)", cat:"Acero y Metales", scope:"local", web:"—", desc:"Grupo estatal de la industria siderúrgica y mecánica de Cuba." },
+    ]
+  },
+
+  // ── EUROPA ──
+  "Alemania": {
+    flag:"🇩🇪", continent:"europa", region:"Europa Central",
+    suppliers:[
+      { name:"ThyssenKrupp Steel", cat:"Acero y Metales", scope:"intl", web:"www.thyssenkrupp-steel.com", desc:"Uno de los mayores productores mundiales de acero plano. Bobinas, láminas galvanizadas y aceros especiales." },
+      { name:"Salzgitter AG", cat:"Acero y Metales", scope:"local", web:"www.salzgitter-ag.com", desc:"Productor de aceros planos y tubos de acero. Presente en múltiples segmentos industriales." },
+      { name:"Klöckner & Co.", cat:"Acero y Metales", scope:"intl", web:"www.kloeckner.com", desc:"Distribuidor internacional de acero y metales no ferrosos. Con fuerte presencia en Alemania." },
+      { name:"Novelis Deutschland", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.novelis.com", desc:"Laminados de aluminio reciclado de alta calidad para automoción e industria." },
+      { name:"HYDRO Aluminium Deutschland", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.hydro.com", desc:"Extrusiones, láminas y lingotes de aluminio. Referente europeo del aluminio." },
+      { name:"EWM AG", cat:"Soldadura", scope:"local", web:"www.ewm-group.com", desc:"Fabricante alemán de equipos de soldadura MIG/MAG y TIG de alta tecnología." },
+      { name:"Fronius Deutschland", cat:"Soldadura", scope:"intl", web:"www.fronius.com", desc:"Sistemas de soldadura automatizados y manuales de última generación." },
+      { name:"KLINGSPOR", cat:"Abrasivos", scope:"local", web:"www.klingspor.com", desc:"Fabricante alemán líder en discos abrasivos, bandas y lijas industriales." },
+      { name:"Tyrolit (Swarovski Group)", cat:"Abrasivos", scope:"intl", web:"www.tyrolit.com", desc:"Herramientas abrasivas de precisión: muelas, discos y herramientas de diamante." },
+      { name:"Walter Tools", cat:"Herramientas de Corte", scope:"local", web:"www.walter-tools.com", desc:"Herramientas de mecanizado de alta precisión. Especialista en fresado, taladrado y roscado." },
+      { name:"Mapal Group", cat:"Herramientas de Corte", scope:"local", web:"www.mapal.com", desc:"Herramientas de precisión para el mecanizado de alta eficiencia." },
+      { name:"Schäffler / FAG Rodamientos", cat:"Rodamientos", scope:"local", web:"www.schaeffler.com", desc:"Rodamientos de precisión FAG e INA. Referente mundial en tecnología de rodamientos." },
+      { name:"Blaser Swisslube", cat:"Fluidos y Lubricantes", scope:"intl", web:"www.blaser.com", desc:"Fluidos de corte de alta calidad para mecanizado de metales duros." },
+    ]
+  },
+  "España": {
+    flag:"🇪🇸", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"ArcelorMittal España", cat:"Acero y Metales", scope:"intl", web:"www.arcelormittal.com/spain", desc:"Producción de acero plano en Asturias y Países Vasco. Bobinas laminadas y galvanizadas." },
+      { name:"Acerinox", cat:"Acero y Metales", scope:"local", web:"www.acerinox.com", desc:"Fabricante mundial de acero inoxidable. Sede en España, con plantas en varios continentes." },
+      { name:"Ferroglobe", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.ferroglobe.com", desc:"Productor de silicio metálico y aleaciones de manganeso para la industria metalmecánica." },
+      { name:"Oerlikon Metco España", cat:"Soldadura", scope:"intl", web:"www.oerlikon.com", desc:"Materiales para recubrimientos y soldadura de superficies de alta tecnología." },
+      { name:"ESAB España", cat:"Soldadura", scope:"intl", web:"www.esab.es", desc:"Distribución de consumibles y equipos de soldadura para toda la industria española." },
+      { name:"Abrasivos Kumera", cat:"Abrasivos", scope:"local", web:"—", desc:"Fabricante español de productos abrasivos para la industria metálica." },
+      { name:"Sandvik España", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/es", desc:"Herramientas de mecanizado y soluciones de productividad." },
+      { name:"SKF España", cat:"Rodamientos", scope:"intl", web:"www.skf.com/es", desc:"Rodamientos, sellos y sistemas de lubricación industrial." },
+      { name:"Repsol Lubricantes", cat:"Fluidos y Lubricantes", scope:"local", web:"www.repsol.com", desc:"Lubricantes industriales y fluidos de proceso para la metalmecánica española." },
+    ]
+  },
+  "Italia": {
+    flag:"🇮🇹", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"Tenaris (Dalmine)", cat:"Acero y Metales", scope:"intl", web:"www.tenaris.com", desc:"Tuberías de acero sin costura para petróleo, gas y mecánica industrial." },
+      { name:"Feralpi Group", cat:"Acero y Metales", scope:"local", web:"www.feralpi.it", desc:"Productor italiano de aceros largos, barras y malla electrosoldada." },
+      { name:"Pittini Group", cat:"Acero y Metales", scope:"local", web:"www.pittini.it", desc:"Barras corrugadas, alambrón y productos de acero largo para construcción." },
+      { name:"Hydro Extrusions Italia", cat:"Aluminio y No Ferrosos", scope:"intl", web:"www.hydro.com", desc:"Perfiles de aluminio extruidos para industria y arquitectura." },
+      { name:"Cebora", cat:"Soldadura", scope:"local", web:"www.cebora.it", desc:"Fabricante italiano de equipos de soldadura MIG/MAG, TIG y plasma." },
+      { name:"ABICOR Binzel Italia", cat:"Soldadura", scope:"intl", web:"www.binzel-abicor.com", desc:"Antorchas de soldadura y accesorios de alta tecnología." },
+      { name:"Tyrolit Italia", cat:"Abrasivos", scope:"intl", web:"www.tyrolit.com", desc:"Herramientas abrasivas de precisión para el mecanizado industrial." },
+      { name:"Seco Tools Italia", cat:"Herramientas de Corte", scope:"intl", web:"www.secotools.com/it", desc:"Herramientas de torneado, fresado y taladrado de alta productividad." },
+      { name:"Brevini / Dana Italia", cat:"Rodamientos", scope:"local", web:"www.dana.com", desc:"Transmisiones industriales, engranajes y rodamientos para maquinaria pesada." },
+    ]
+  },
+  "Francia": {
+    flag:"🇫🇷", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"ArcelorMittal France", cat:"Acero y Metales", scope:"intl", web:"www.arcelormittal.com/france", desc:"Centro de producción de acero plano. Bobinas, láminas y aceros de alta resistencia." },
+      { name:"Ugitech (Schmolz+Bickenbach)", cat:"Acero y Metales", scope:"intl", web:"www.ugitech.com", desc:"Productor de aceros especiales: inoxidables, aleados y de herramienta en barras." },
+      { name:"Constellium", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.constellium.com", desc:"Soluciones avanzadas de aluminio para automoción, aeroespacial e industria." },
+      { name:"Air Liquide", cat:"Soldadura", scope:"local", web:"www.airliquide.com", desc:"Proveedor global de gases industriales para soldadura y corte. Sede en Francia." },
+      { name:"Norton Saint-Gobain", cat:"Abrasivos", scope:"intl", web:"www.nortonabrasives.com/fr", desc:"Abrasivos industriales de alta calidad. Saint-Gobain tiene sede en Francia." },
+      { name:"Seco Tools France", cat:"Herramientas de Corte", scope:"intl", web:"www.secotools.com/fr", desc:"Herramientas de mecanizado de alta eficiencia." },
+      { name:"SKF France", cat:"Rodamientos", scope:"intl", web:"www.skf.com/fr", desc:"Rodamientos de precisión y soluciones de transmisión de potencia." },
+      { name:"Total Lubricants", cat:"Fluidos y Lubricantes", scope:"local", web:"www.lubricants.total.com", desc:"Lubricantes industriales Azolla, Dacnis y Drosera para procesos metalmecánicos." },
+    ]
+  },
+  "Reino Unido": {
+    flag:"🇬🇧", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"Tata Steel UK", cat:"Acero y Metales", scope:"intl", web:"www.tatasteeleurope.com", desc:"Producción de acero plano y largo para construcción, automoción e industria en el Reino Unido." },
+      { name:"British Steel", cat:"Acero y Metales", scope:"local", web:"www.britishsteel.co.uk", desc:"Perfiles de acero, raíles y barras para construcción e ingeniería." },
+      { name:"Aalco Metals", cat:"Acero y Metales", scope:"local", web:"www.aalco.co.uk", desc:"Distribuidor de aluminio, acero inoxidable y titanio en el Reino Unido." },
+      { name:"BOC (Linde UK)", cat:"Soldadura", scope:"intl", web:"www.boconline.co.uk", desc:"Gases industriales y soluciones de soldadura para la industria británica." },
+      { name:"Murex / Lincoln Electric UK", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.co.uk", desc:"Consumibles y equipos de soldadura para manufactura e ingeniería." },
+      { name:"Dormer Pramet UK", cat:"Herramientas de Corte", scope:"intl", web:"www.dormerpramet.com", desc:"Herramientas de corte HSS y carburo para producción industrial." },
+      { name:"SKF UK", cat:"Rodamientos", scope:"intl", web:"www.skf.com/uk", desc:"Rodamientos y soluciones de mantenimiento para la industria del Reino Unido." },
+    ]
+  },
+  "Polonia": {
+    flag:"🇵🇱", continent:"europa", region:"Europa Central",
+    suppliers:[
+      { name:"ArcelorMittal Poland", cat:"Acero y Metales", scope:"intl", web:"www.arcelormittal.com/poland", desc:"Producción de acero largo y plano. Presente en Kraków y Dąbrowa Górnicza." },
+      { name:"Stalprodukt", cat:"Acero y Metales", scope:"local", web:"www.stalprodukt.com.pl", desc:"Fabricante polaco de transformadores y productos de acero eléctrico." },
+      { name:"ESAB Polska", cat:"Soldadura", scope:"intl", web:"www.esab.pl", desc:"Equipos y consumibles de soldadura para la sólida industria manufacturera polaca." },
+      { name:"Sandvik Poland", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/pl", desc:"Herramientas de mecanizado y soluciones de productividad." },
+      { name:"SKF Polska", cat:"Rodamientos", scope:"intl", web:"www.skf.com/pl", desc:"Rodamientos y sistemas de sellado para la industria polaca." },
+    ]
+  },
+  "Suecia": {
+    flag:"🇸🇪", continent:"europa", region:"Europa del Norte",
+    suppliers:[
+      { name:"SSAB", cat:"Acero y Metales", scope:"local", web:"www.ssab.com", desc:"Especialista en aceros de alta resistencia y sin emisiones (HYBRIT). Hardox y Strenx." },
+      { name:"Sandvik AB", cat:"Herramientas de Corte", scope:"local", web:"www.sandvik.com", desc:"Líder mundial en herramientas de corte, materiales de ingeniería y minería. Sede en Suecia." },
+      { name:"SKF (Svenska Kullagerfabriken)", cat:"Rodamientos", scope:"local", web:"www.skf.com", desc:"Fundada en Gotemburgo. Líder mundial en rodamientos y soluciones de transmisión." },
+      { name:"ESAB", cat:"Soldadura", scope:"local", web:"www.esab.com", desc:"Fundada en Suecia. Fabricante global de equipos y consumibles de soldadura." },
+      { name:"Seco Tools", cat:"Herramientas de Corte", scope:"local", web:"www.secotools.com", desc:"Herramientas de mecanizado de alta tecnología. Parte del Grupo Sandvik." },
+    ]
+  },
+  "Países Bajos": {
+    flag:"🇳🇱", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"Tata Steel Nederland", cat:"Acero y Metales", scope:"intl", web:"www.tatasteeleurope.com", desc:"Planta de IJmuiden: uno de los mayores productores de acero plano en Europa." },
+      { name:"Nedstaal", cat:"Acero y Metales", scope:"local", web:"www.nedstaal.nl", desc:"Productor neerlandés de barras especiales y aceros de calidad." },
+      { name:"Aluminiumcentrum", cat:"Aluminio y No Ferrosos", scope:"local", web:"www.aluminium.nl", desc:"Centro de distribución de aluminio en perfiles, barras y láminas." },
+      { name:"Lincoln Electric Benelux", cat:"Soldadura", scope:"intl", web:"www.lincolnelectric.eu", desc:"Equipos y consumibles de soldadura para la región del Benelux." },
+      { name:"SKF Nederland", cat:"Rodamientos", scope:"intl", web:"www.skf.com/nl", desc:"Rodamientos y soluciones industriales para la industria neerlandesa." },
+    ]
+  },
+  "Bélgica": {
+    flag:"🇧🇪", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"ArcelorMittal Ghent", cat:"Acero y Metales", scope:"intl", web:"www.arcelormittal.com/belgium", desc:"Gran planta de acero plano en Gante. Láminas galvanizadas y aceros para automoción." },
+      { name:"Bekaert", cat:"Acero y Metales", scope:"local", web:"www.bekaert.com", desc:"Fabricante belga de alambre de acero y productos de transformación. Líder mundial." },
+      { name:"Soudal Nv (adhesivos y sellantes)", cat:"Soldadura", scope:"local", web:"www.soudal.com", desc:"Productos auxiliares para metalurgia, adhesivos estructurales y sellantes industriales." },
+      { name:"Linde Gas Benelux", cat:"Soldadura", scope:"intl", web:"www.linde-gas.be", desc:"Gases para soldadura, corte y tratamiento térmico de metales." },
+      { name:"SKF Bélgica", cat:"Rodamientos", scope:"intl", web:"www.skf.com/be", desc:"Rodamientos y sistemas de sellado." },
+    ]
+  },
+  "Portugal": {
+    flag:"🇵🇹", continent:"europa", region:"Europa Occidental",
+    suppliers:[
+      { name:"Megasa Siderurgia", cat:"Acero y Metales", scope:"local", web:"www.megasa.es", desc:"Productor ibérico de barras corrugadas, alambrón y productos de acero largo." },
+      { name:"FERPINTA", cat:"Acero y Metales", scope:"local", web:"www.ferpinta.com", desc:"Fabricante portugués de tubería de acero, perfiles y estructuras metálicas." },
+      { name:"Air Liquide Portugal", cat:"Soldadura", scope:"intl", web:"www.airliquide.pt", desc:"Gases industriales para soldadura, corte y procesos metalúrgicos en Portugal." },
+      { name:"ESAB Portugal", cat:"Soldadura", scope:"intl", web:"www.esab.pt", desc:"Equipos y consumibles de soldadura para la industria portuguesa." },
+      { name:"SKF Portugal", cat:"Rodamientos", scope:"intl", web:"www.skf.com/pt", desc:"Rodamientos y mantenimiento industrial." },
+    ]
+  },
+  "Suiza": {
+    flag:"🇨🇭", continent:"europa", region:"Europa Central",
+    suppliers:[
+      { name:"Swiss Steel Group", cat:"Acero y Metales", scope:"local", web:"www.swisssteelgroup.com", desc:"Productor de aceros especiales: de herramienta, inoxidables y de ingeniería de alta calidad." },
+      { name:"Georg Fischer AG", cat:"Acero y Metales", scope:"local", web:"www.georgfischer.com", desc:"Fundición y mecanizado de alta precisión. Componentes industriales en hierro, acero y aluminio." },
+      { name:"Blaser Swisslube", cat:"Fluidos y Lubricantes", scope:"local", web:"www.blaser.com", desc:"Fluidos de corte de alta precisión para mecanizado de metales. Sede en Hasle-Rüegsau." },
+      { name:"Oerlikon Metco", cat:"Soldadura", scope:"local", web:"www.oerlikon.com", desc:"Materiales de soldadura y recubrimiento de superficies de alta tecnología." },
+      { name:"Fritz Studer AG", cat:"Herramientas de Corte", scope:"local", web:"www.studer.com", desc:"Máquinas rectificadoras de precisión suizas de clase mundial." },
+    ]
+  },
+  "Austria": {
+    flag:"🇦🇹", continent:"europa", region:"Europa Central",
+    suppliers:[
+      { name:"voestalpine AG", cat:"Acero y Metales", scope:"local", web:"www.voestalpine.com", desc:"Grupo siderúrgico austriaco de referencia global. Aceros de alta tecnología para automoción y ferroviario." },
+      { name:"Böhler (voestalpine)", cat:"Acero y Metales", scope:"local", web:"www.bohler.com", desc:"Aceros especiales: de herramienta, de alta velocidad, inoxidables y superaleaciones." },
+      { name:"Fronius International", cat:"Soldadura", scope:"local", web:"www.fronius.com", desc:"Innovador austriaco en tecnología de soldadura: MIG/MAG, TIG y sistemas robotizados." },
+      { name:"Tyrolit (Swarovski)", cat:"Abrasivos", scope:"local", web:"www.tyrolit.com", desc:"Fabricante austríaco de herramientas abrasivas de precisión. Referente mundial." },
+      { name:"Anton Paar", cat:"Fluidos y Lubricantes", scope:"local", web:"www.anton-paar.com", desc:"Instrumentos de medición y análisis para fluidos industriales y lubricantes." },
+    ]
+  },
+  "República Checa": {
+    flag:"🇨🇿", continent:"europa", region:"Europa Central",
+    suppliers:[
+      { name:"ArcelorMittal Ostrava", cat:"Acero y Metales", scope:"intl", web:"www.arcelormittal.com/czech", desc:"Planta siderúrgica integrada en Ostrava. Aceros planos y largos para la industria." },
+      { name:"Třinecké Železárny", cat:"Acero y Metales", scope:"local", web:"www.trz.cz", desc:"Productor checo de raíles, barras, alambrón y perfiles de acero." },
+      { name:"Dormer Pramet (sede)", cat:"Herramientas de Corte", scope:"intl", web:"www.dormerpramet.com", desc:"Fabricante de herramientas de corte con sede central en Šumperk, República Checa." },
+      { name:"ESAB Czech", cat:"Soldadura", scope:"intl", web:"www.esab.cz", desc:"Equipos y consumibles de soldadura." },
+      { name:"SKF República Checa", cat:"Rodamientos", scope:"intl", web:"www.skf.com/cz", desc:"Rodamientos y soluciones de mantenimiento para la industria checa." },
+    ]
+  },
+  "Turquía": {
+    flag:"🇹🇷", continent:"europa", region:"Europa del Este",
+    suppliers:[
+      { name:"Erdemir Group", cat:"Acero y Metales", scope:"local", web:"www.erdemir.com.tr", desc:"Mayor productor de acero plano de Turquía. Bobinas, láminas y aceros galvanizados." },
+      { name:"Kardemir", cat:"Acero y Metales", scope:"local", web:"www.kardemir.com", desc:"Siderúrgica integrada: raíles, perfiles y barras de acero largo." },
+      { name:"Çolakoğlu Metalurji", cat:"Acero y Metales", scope:"local", web:"www.colakoglu.com.tr", desc:"Producción de barras, alambrón y aceros largos para construcción e industria." },
+      { name:"ESAB Türkiye", cat:"Soldadura", scope:"intl", web:"www.esab.com.tr", desc:"Consumibles y equipos de soldadura para la sólida industria metalmecánica turca." },
+      { name:"SKF Türkiye", cat:"Rodamientos", scope:"intl", web:"www.skf.com/tr", desc:"Rodamientos industriales y soluciones de mantenimiento." },
+      { name:"Sandvik Türkiye", cat:"Herramientas de Corte", scope:"intl", web:"www.sandvik.com/tr", desc:"Herramientas de mecanizado de alta productividad." },
+    ]
+  },
+};
+
+// ── STATE ──
+let selectedCountry = null;
+let selectedContinent = 'all';
+let selectedCats = new Set(['all']);
+const ALL_CATS = ['Acero y Metales','Aluminio y No Ferrosos','Soldadura','Abrasivos','Herramientas de Corte','Rodamientos','Fluidos y Lubricantes'];
+
+// ── INIT ──
+function init() {
+  let total = 0;
+  Object.values(DB).forEach(d => total += d.suppliers.length);
+  document.getElementById('totalProveedores').textContent = total;
+  document.getElementById('totalPaises').textContent = Object.keys(DB).length;
+
+  // Continent counts
+  const cntAll = Object.keys(DB).length;
+  const cntAm = Object.values(DB).filter(d=>d.continent==='america').length;
+  const cntEu = Object.values(DB).filter(d=>d.continent==='europa').length;
+  document.getElementById('cnt-all').textContent = cntAll;
+  document.getElementById('cnt-america').textContent = cntAm;
+  document.getElementById('cnt-europa').textContent = cntEu;
+
+  renderCountryList();
+  renderCatPills();
+  renderWorldGrid();
+}
+
+function renderCountryList() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const list = document.getElementById('countryList');
+  list.innerHTML = '';
+  const countries = Object.entries(DB)
+    .filter(([name, data]) => {
+      if (selectedContinent !== 'all' && data.continent !== selectedContinent) return false;
+      if (q && !name.toLowerCase().includes(q)) return false;
+      return true;
+    })
+    .sort((a,b) => a[0].localeCompare(b[0]));
+
+  if (countries.length === 0) {
+    list.innerHTML = '<div style="padding:1rem;text-align:center;font-size:0.8rem;color:var(--muted)">Sin resultados</div>';
+    return;
+  }
+
+  countries.forEach(([name, data]) => {
+    const btn = document.createElement('button');
+    btn.className = 'country-btn' + (selectedCountry === name ? ' active' : '');
+    btn.innerHTML = `<span class="country-flag">${data.flag}</span>${name}<span class="country-count">${data.suppliers.length}</span>`;
+    btn.onclick = () => selectCountry(name);
+    list.appendChild(btn);
+  });
+}
+
+function renderCatPills() {
+  const wrap = document.getElementById('catPills');
+  wrap.innerHTML = '';
+  const allPill = document.createElement('button');
+  allPill.className = 'cat-pill' + (selectedCats.has('all') ? ' active' : '');
+  allPill.textContent = 'Todas';
+  allPill.onclick = () => { selectedCats = new Set(['all']); renderCatPills(); applyFilters(); };
+  wrap.appendChild(allPill);
+  ALL_CATS.forEach(cat => {
+    const p = document.createElement('button');
+    p.className = 'cat-pill' + (!selectedCats.has('all') && selectedCats.has(cat) ? ' active' : '');
+    p.textContent = cat;
+    p.onclick = () => {
+      selectedCats.delete('all');
+      if (selectedCats.has(cat)) { selectedCats.delete(cat); if(selectedCats.size===0) selectedCats.add('all'); }
+      else selectedCats.add(cat);
+      renderCatPills(); applyFilters();
+    };
+    wrap.appendChild(p);
+  });
+}
+
+function renderWorldGrid() {
+  const grid = document.getElementById('worldGrid');
+  grid.innerHTML = '';
+  const countries = Object.entries(DB)
+    .filter(([,d]) => selectedContinent === 'all' || d.continent === selectedContinent)
+    .sort((a,b)=>a[0].localeCompare(b[0]));
+  countries.forEach(([name, data]) => {
+    const el = document.createElement('div');
+    el.className = 'world-item';
+    el.innerHTML = `<div class="world-item-flag">${data.flag}</div><div class="world-item-name">${name}</div>`;
+    el.onclick = () => selectCountry(name);
+    grid.appendChild(el);
+  });
+}
+
+function selectContinent(c, el) {
+  selectedContinent = c;
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  selectedCountry = null;
+  renderCountryList();
+  renderWorldGrid();
+  document.getElementById('welcomeState').style.display = 'block';
+  document.getElementById('resultsSection').style.display = 'none';
+}
+
+function selectCountry(name) {
+  selectedCountry = name;
+  renderCountryList();
+  document.getElementById('welcomeState').style.display = 'none';
+  document.getElementById('resultsSection').style.display = 'block';
+  const data = DB[name];
+  document.getElementById('dispFlag').textContent = data.flag;
+  document.getElementById('dispName').textContent = name;
+  document.getElementById('dispRegion').textContent = data.region;
+  applyFilters();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect')?.value || 'name';
+
+  // Update country list on search
+  renderCountryList();
+
+  if (!selectedCountry) return;
+  const data = DB[selectedCountry];
+  let suppliers = data.suppliers.filter(s => {
+    if (!selectedCats.has('all') && !selectedCats.has(s.cat)) return false;
+    if (q && !s.name.toLowerCase().includes(q) && !s.cat.toLowerCase().includes(q) && !s.desc.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (sort === 'name') suppliers.sort((a,b) => a.name.localeCompare(b.name));
+  else suppliers.sort((a,b) => a.cat.localeCompare(b.cat));
+
+  document.getElementById('dispCount').textContent = suppliers.length;
+  const grid = document.getElementById('suppliersGrid');
+  const empty = document.getElementById('emptyState');
+
+  if (suppliers.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.add('visible');
+    return;
+  }
+  empty.classList.remove('visible');
+  grid.innerHTML = '';
+
+  suppliers.forEach((s, i) => {
+    const delay = Math.min(i * 0.04, 0.4);
+    const scopeBadge = s.scope === 'intl'
+      ? '<span class="badge badge-intl">Internacional</span>'
+      : '<span class="badge badge-local">Local/Regional</span>';
+    const webLink = s.web && s.web !== '—'
+      ? `<a href="https://${s.web}" target="_blank" rel="noopener" class="card-web"><span class="card-web-icon">🔗</span>${s.web}</a>`
+      : `<span class="no-web">Sin web disponible</span>`;
+    const card = document.createElement('div');
+    card.className = 'supplier-card';
+    card.style.animationDelay = delay + 's';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-name">${s.name}</div>
+        <div class="card-badges">
+          <span class="badge badge-cat">${s.cat}</span>
+          ${scopeBadge}
+        </div>
+      </div>
+      <div class="card-body"><p class="card-desc">${s.desc}</p></div>
+      <div class="card-footer">${webLink}<span class="card-tag">${data.flag} ${selectedCountry}</span></div>`;
+    grid.appendChild(card);
+  });
+}
+
+init();
+</script>
+</body>
+</html>
